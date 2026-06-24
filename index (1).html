@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ProdutoSpy — Minere produtos, crie copies e domine o mercado</title>
+<meta name="description" content="Cole um link, descubra os melhores produtos, gere copies com gatilhos mentais e analise se seu preço é competitivo. Tudo com IA." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D14;
+    --bg2: #13131E;
+    --bg3: #1A1A28;
+    --bg4: #21213200;
+    --violet: #7B5CF0;
+    --violet-light: #A78BFA;
+    --green: #00E5A0;
+    --green-dim: #00C589;
+    --amber: #F5A623;
+    --text: #F0EFF8;
+    --text2: #9B99B5;
+    --text3: #5C5A76;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --card: #161624;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* TYPOGRAPHY */
+  .display { font-family: 'Syne', sans-serif; font-weight: 800; }
+  .heading { font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5%;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,13,20,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--violet);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 18px; height: 18px; color: #fff; }
+  .nav-logo-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--text); }
+  .nav-logo-name span { color: var(--green); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--green); color: #0D0D14;
+    border: none; border-radius: var(--radius-sm);
+    padding: 8px 20px; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--green-dim); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(123,92,240,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,92,240,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 30%, black 20%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(123,92,240,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(123,92,240,0.12);
+    border: 1px solid rgba(123,92,240,0.3);
+    border-radius: 20px; padding: 5px 14px;
+    font-size: 12px; color: var(--violet-light);
+    margin-bottom: 20px; font-weight: 500;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.08; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 20px;
+  }
+  .hero-title .accent { color: var(--green); }
+  .hero-title .accent2 { color: var(--violet-light); }
+  .hero-sub {
+    font-size: 17px; color: var(--text2); line-height: 1.7;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--green); color: #0D0D14;
+    border: none; border-radius: var(--radius-sm);
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-main:hover { background: var(--green-dim); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,160,0.2); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 14px 28px; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--violet-light); color: var(--violet-light); }
+  .hero-stats { display: flex; gap: 28px; margin-top: 36px; }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+  .hero-stat-label { font-size: 12px; color: var(--text3); margin-top: 1px; }
+
+  /* HERO DEMO CARD */
+  .hero-demo {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(123,92,240,0.1);
+    position: relative;
+  }
+  .demo-titlebar {
+    background: #1A1A2A;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .demo-dots { display: flex; gap: 6px; }
+  .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .demo-url {
+    flex: 1; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 12px;
+    font-size: 11px; color: var(--text3); font-family: monospace;
+    overflow: hidden; white-space: nowrap;
+  }
+  .demo-body { padding: 16px; }
+  .demo-scan-row {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.15);
+    border-radius: var(--radius-sm); padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .demo-scan-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse-dot 1.5s ease-in-out infinite; }
+  .demo-scan-text { font-size: 12px; color: var(--green); font-weight: 500; }
+  .demo-products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .demo-product {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px;
+    transition: border-color 0.2s;
+  }
+  .demo-product:hover { border-color: var(--violet); }
+  .demo-product-img {
+    width: 100%; aspect-ratio: 1; background: var(--bg2);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px; font-size: 24px;
+  }
+  .demo-product-name { font-size: 11px; color: var(--text2); margin-bottom: 4px; line-height: 1.3; }
+  .demo-product-price { font-size: 14px; font-weight: 700; font-family: 'Syne', sans-serif; color: var(--green); }
+  .demo-product-badge {
+    display: inline-block; font-size: 10px; padding: 2px 6px;
+    border-radius: 4px; margin-top: 3px;
+  }
+  .badge-off { background: rgba(0,229,160,0.12); color: var(--green); }
+  .badge-hot { background: rgba(245,166,35,0.12); color: var(--amber); }
+
+  /* MARQUEE */
+  .marquee-section { padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .marquee-track { display: flex; gap: 48px; animation: marquee 22s linear infinite; white-space: nowrap; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text3); flex-shrink: 0; }
+  .marquee-item svg { width: 16px; height: 16px; opacity: 0.4; }
+  .marquee-item strong { color: var(--text2); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--violet-light); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(28px, 4vw, 44px); line-height: 1.1;
+    letter-spacing: -0.02em; color: var(--text);
+    margin-bottom: 16px; max-width: 640px;
+  }
+  .section-sub { font-size: 17px; color: var(--text2); max-width: 520px; line-height: 1.7; }
+
+  /* FEATURES */
+  .features-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 64px; }
+  .features-layout.reverse { direction: rtl; }
+  .features-layout.reverse > * { direction: ltr; }
+  .feature-list { display: flex; flex-direction: column; gap: 24px; }
+  .feature-item { display: flex; gap: 16px; }
+  .feature-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-icon svg { width: 20px; height: 20px; }
+  .fi-violet { background: rgba(123,92,240,0.15); color: var(--violet-light); }
+  .fi-green { background: rgba(0,229,160,0.1); color: var(--green); }
+  .fi-amber { background: rgba(245,166,35,0.1); color: var(--amber); }
+  .feature-item-title { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  .feature-item-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .feature-visual {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  }
+  .fv-header {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg3);
+  }
+  .fv-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .fv-title { font-size: 13px; color: var(--text2); font-weight: 500; }
+  .fv-body { padding: 16px; }
+
+  /* COPY VISUAL */
+  .copy-visual-input {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 13px; color: var(--text2); margin-bottom: 10px;
+  }
+  .copy-hooks { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .copy-hook {
+    padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 500;
+    background: rgba(123,92,240,0.15); color: var(--violet-light);
+    border: 1px solid rgba(123,92,240,0.25);
+  }
+  .copy-output-box {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px;
+    font-size: 12px; color: var(--text); line-height: 1.8;
+  }
+  .copy-output-box em { color: var(--green); font-style: normal; font-weight: 600; }
+
+  /* COMP VISUAL */
+  .comp-row-v { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .comp-row-v:last-child { border: none; }
+  .comp-source { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+  .comp-price-v { font-size: 14px; font-weight: 700; font-family: 'Syne', sans-serif; }
+  .comp-ad-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(245,166,35,0.12); color: var(--amber); margin-left: 4px; }
+  .verdict-box {
+    margin-top: 12px; padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.15);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .verdict-box svg { width: 18px; height: 18px; color: var(--green); flex-shrink: 0; margin-top: 1px; }
+  .verdict-box-text { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .verdict-box-text strong { color: var(--green); }
+
+  /* HOW IT WORKS */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .how-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px;
+    position: relative; transition: border-color 0.2s, transform 0.2s;
+  }
+  .how-card:hover { border-color: var(--violet); transform: translateY(-4px); }
+  .how-num {
+    font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800;
+    color: rgba(123,92,240,0.12); position: absolute; top: 16px; right: 20px; line-height: 1;
+  }
+  .how-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .how-icon svg { width: 22px; height: 22px; }
+  .how-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .how-desc { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--bg2); }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+  .test-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .test-stars { color: var(--amber); font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+  .test-text { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 16px; }
+  .test-author { display: flex; align-items: center; gap: 10px; }
+  .test-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #0D0D14;
+  }
+  .test-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .test-role { font-size: 12px; color: var(--text3); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .pricing-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px;
+    position: relative; transition: transform 0.2s;
+  }
+  .pricing-card.featured {
+    border-color: var(--violet);
+    background: linear-gradient(135deg, rgba(123,92,240,0.08) 0%, var(--card) 60%);
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--violet); color: #fff;
+    font-size: 11px; font-weight: 600; padding: 4px 14px;
+    border-radius: 12px; white-space: nowrap;
+  }
+  .pricing-plan { font-size: 13px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 10px; }
+  .pricing-price {
+    font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800;
+    color: var(--text); line-height: 1; margin-bottom: 4px;
+  }
+  .pricing-price span { font-size: 18px; color: var(--text3); font-weight: 500; }
+  .pricing-period { font-size: 13px; color: var(--text3); margin-bottom: 24px; }
+  .pricing-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+  .pricing-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text2); margin-bottom: 10px; }
+  .pricing-feature svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+  .pf-on { color: var(--green); }
+  .pf-off { color: var(--text3); }
+  .pricing-cta {
+    display: block; text-align: center; text-decoration: none;
+    margin-top: 24px; padding: 12px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  .pcta-main { background: var(--violet); color: #fff; }
+  .pcta-main:hover { background: #6B4CE0; }
+  .pcta-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border2); }
+  .pcta-ghost:hover { border-color: var(--violet-light); color: var(--violet-light); }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 52px; }
+  .faq-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+  .faq-q { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 10px; }
+  .faq-a { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+  /* CTA FINAL */
+  .cta-section {
+    padding: 100px 5%;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,92,240,0.1) 0%, transparent 70%);
+    border-top: 1px solid var(--border);
+  }
+  .cta-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 20px;
+  }
+  .cta-title .green { color: var(--green); }
+  .cta-sub { font-size: 17px; color: var(--text2); max-width: 480px; margin: 0 auto 36px; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 5%;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 13px; color: var(--text3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text2); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner, .features-layout { grid-template-columns: 1fr; gap: 40px; }
+    .features-layout.reverse { direction: ltr; }
+    .how-grid, .test-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+    </div>
+    <span class="nav-logo-name">Produto<span>Spy</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#funcionalidades">Funcionalidades</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#planos">Começar grátis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        IA treinada para o mercado brasileiro
+      </div>
+      <h1 class="hero-title display">
+        Mine produtos.<br/>
+        Crie <span class="accent">copies</span> que<br/>
+        <span class="accent2">vendem</span>.
+      </h1>
+      <p class="hero-sub">Cole um link, descubra os melhores produtos do nicho, gere copies com gatilhos mentais e saiba exatamente se o seu preço está competitivo.</p>
+      <div class="hero-actions">
+        <a class="btn-main" href="#planos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Começar grátis agora
+        </a>
+        <a class="btn-outline" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num display">12k+</div>
+          <div class="hero-stat-label">Produtos minerados</div>
+        </div>
+        <div>
+          <div class="hero-stat-num display">3.4k</div>
+          <div class="hero-stat-label">Usuários ativos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num display">98%</div>
+          <div class="hero-stat-label">Taxa de satisfação</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO CARD -->
+    <div class="hero-demo">
+      <div class="demo-titlebar">
+        <div class="demo-dots">
+          <div class="demo-dot" style="background:#FF5F56"></div>
+          <div class="demo-dot" style="background:#FFBD2E"></div>
+          <div class="demo-dot" style="background:#27C93F"></div>
+        </div>
+        <div class="demo-url">mercadolivre.com.br/eletronicos/smartphones</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-scan-row">
+          <div class="demo-scan-dot"></div>
+          <span class="demo-scan-text">Minerando 847 produtos encontrados...</span>
+        </div>
+        <div class="demo-products-grid">
+          <div class="demo-product">
+            <div class="demo-product-img">📱</div>
+            <div class="demo-product-name">iPhone 15 128GB Preto</div>
+            <div class="demo-product-price">R$ 4.299</div>
+            <div class="demo-product-badge badge-off">-18%</div>
+          </div>
+          <div class="demo-product">
+            <div class="demo-product-img">🎧</div>
+            <div class="demo-product-name">Fone Sony WH-1000XM5</div>
+            <div class="demo-product-price">R$ 1.189</div>
+            <div class="demo-product-badge badge-hot">🔥 Top</div>
+          </div>
+          <div class="demo-product">
+            <div class="demo-product-img">⌚</div>
+            <div class="demo-product-name">Samsung Galaxy Watch 6</div>
+            <div class="demo-product-price">R$ 899</div>
+            <div class="demo-product-badge badge-off">-22%</div>
+          </div>
+          <div class="demo-product">
+            <div class="demo-product-img">💻</div>
+            <div class="demo-product-name">Notebook Dell Inspiron i5</div>
+            <div class="demo-product-price">R$ 3.450</div>
+            <div class="demo-product-badge badge-off">-12%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Mercado Livre</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Shopee</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Amazon</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Magazine Luiza</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Americanas</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Google Shopping</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Casas Bahia</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Netshoes</strong></div>
+    <!-- repeat for seamless loop -->
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Mercado Livre</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Shopee</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Amazon</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Magazine Luiza</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Americanas</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Google Shopping</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Casas Bahia</strong></div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><strong>Netshoes</strong></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="funcionalidades">
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Funcionalidades
+    </div>
+    <h2 class="section-title display">Três ferramentas.<br/>Um resultado: vendas.</h2>
+
+    <!-- FEATURE 1 -->
+    <div class="features-layout fade-in">
+      <div class="feature-list">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom:12px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Módulo 1 — Minerador
+          </p>
+          <h3 class="section-title display" style="font-size:clamp(22px,3vw,32px);margin-bottom:12px">Encontre os produtos certos antes da concorrência</h3>
+          <p class="section-sub" style="font-size:15px;margin-bottom:24px">Cole o link de qualquer marketplace ou loja. A IA extrai todos os produtos, organiza por categoria e filtra pelos melhores preços automaticamente.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Filtro por categoria exata</div>
+            <div class="feature-item-desc">Selecione apenas a categoria que interessa, sem ruído. Roupas, eletrônicos, beleza — cada um no seu lugar.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Ranking de melhores preços</div>
+            <div class="feature-item-desc">Ordene por preço, desconto ou relevância. Identifique oportunidades de margem num clique.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Envio direto para o gerador de copy</div>
+            <div class="feature-item-desc">Achou o produto certo? Um clique envia para o módulo de copy. Zero retrabalho.</div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-header">
+          <div class="fv-dot" style="background:#FF5F56"></div>
+          <div class="fv-dot" style="background:#FFBD2E"></div>
+          <div class="fv-dot" style="background:#27C93F"></div>
+          <span class="fv-title">Minerador de produtos</span>
+        </div>
+        <div class="fv-body">
+          <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+            <span style="padding:4px 10px;border-radius:12px;font-size:11px;background:rgba(123,92,240,0.2);color:#A78BFA;border:1px solid rgba(123,92,240,0.3);">Todos (24)</span>
+            <span style="padding:4px 10px;border-radius:12px;font-size:11px;background:rgba(0,229,160,0.1);color:#00E5A0;border:1px solid rgba(0,229,160,0.2);">Eletrônicos (8)</span>
+            <span style="padding:4px 10px;border-radius:12px;font-size:11px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);">Roupas (6)</span>
+            <span style="padding:4px 10px;border-radius:12px;font-size:11px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);">Calçados (5)</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;background:var(--bg2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">📱</div>
+                <div>
+                  <div style="font-size:12px;color:var(--text);font-weight:500;">iPhone 15 128GB</div>
+                  <div style="font-size:11px;color:var(--text3);">Eletrônicos</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:14px;font-weight:700;color:#00E5A0;font-family:'Syne',sans-serif;">R$ 4.299</div>
+                <div style="font-size:10px;background:rgba(0,229,160,0.1);color:#00E5A0;padding:1px 6px;border-radius:4px;margin-top:2px;">-18%</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(123,92,240,0.06);border:1.5px solid rgba(123,92,240,0.3);border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;background:var(--bg2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">🎧</div>
+                <div>
+                  <div style="font-size:12px;color:var(--text);font-weight:500;">Sony WH-1000XM5</div>
+                  <div style="font-size:11px;color:var(--text3);">Eletrônicos</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:14px;font-weight:700;color:#A78BFA;font-family:'Syne',sans-serif;">R$ 1.189</div>
+                <div style="font-size:10px;background:rgba(245,166,35,0.12);color:#F5A623;padding:1px 6px;border-radius:4px;margin-top:2px;">🔥 Top</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;background:var(--bg2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">⌚</div>
+                <div>
+                  <div style="font-size:12px;color:var(--text);font-weight:500;">Galaxy Watch 6</div>
+                  <div style="font-size:11px;color:var(--text3);">Eletrônicos</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:14px;font-weight:700;color:#00E5A0;font-family:'Syne',sans-serif;">R$ 899</div>
+                <div style="font-size:10px;background:rgba(0,229,160,0.1);color:#00E5A0;padding:1px 6px;border-radius:4px;margin-top:2px;">-22%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 2 -->
+    <div class="features-layout reverse fade-in" style="margin-top:80px;">
+      <div class="feature-list">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom:12px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Módulo 2 — Gerador de Copy
+          </p>
+          <h3 class="section-title display" style="font-size:clamp(22px,3vw,32px);margin-bottom:12px">Copies com gatilhos que convertem de verdade</h3>
+          <p class="section-sub" style="font-size:15px;margin-bottom:24px">A IA reescreve a descrição do produto com urgência, escassez, prova social e outros gatilhos — adaptados para marketplace, Instagram, WhatsApp ou Google Ads.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">8 gatilhos mentais disponíveis</div>
+            <div class="feature-item-desc">Urgência, escassez, prova social, autoridade, reciprocidade, novidade, benefício direto e medo de perder.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">5 formatos de saída</div>
+            <div class="feature-item-desc">Anúncio de marketplace, post Instagram, mensagem WhatsApp, e-mail marketing ou anúncio Google Ads.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Regeneração infinita</div>
+            <div class="feature-item-desc">Não gostou? Gere uma nova versão com um clique. Cada vez diferente, sempre persuasiva.</div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-header">
+          <div class="fv-dot" style="background:#FF5F56"></div>
+          <div class="fv-dot" style="background:#FFBD2E"></div>
+          <div class="fv-dot" style="background:#27C93F"></div>
+          <span class="fv-title">Gerador de copy com IA</span>
+        </div>
+        <div class="fv-body">
+          <div class="copy-visual-input">📱 iPhone 15 128GB — R$ 4.299</div>
+          <div class="copy-hooks">
+            <span class="copy-hook">⏰ Urgência</span>
+            <span class="copy-hook">📦 Escassez</span>
+            <span class="copy-hook">⭐ Prova social</span>
+            <span class="copy-hook">💡 Benefício direto</span>
+          </div>
+          <div class="copy-output-box">
+🔥 <em>Últimas 3 unidades</em> — iPhone 15 128GB Preto por R$ 4.299!
+
+Mais de <em>2.400 compradores</em> já garantiram o seu. Câmera de 48MP, chip A16 Bionic e bateria que dura o dia todo.
+
+⚡ Frete grátis + garantia de 1 ano
+📦 Estoque acabando — <em>garanta agora</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE 3 -->
+    <div class="features-layout fade-in" style="margin-top:80px;">
+      <div class="feature-list">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom:12px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Módulo 3 — Análise de Preço
+          </p>
+          <h3 class="section-title display" style="font-size:clamp(22px,3vw,32px);margin-bottom:12px">Saiba se seu preço vence a concorrência</h3>
+          <p class="section-sub" style="font-size:15px;margin-bottom:24px">Veja os preços de todos os concorrentes, identifique quem está rodando anúncios pagos e receba uma sugestão de preço ideal para maximizar conversão.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Comparação com 7+ fontes</div>
+            <div class="feature-item-desc">Mercado Livre, Shopee, Amazon, Magazine Luiza, Americanas, Google Shopping e mais.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Detecta anúncios pagos</div>
+            <div class="feature-item-desc">Saiba quem está investindo em Google Ads no seu nicho e o quanto isso impacta a visibilidade deles.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="feature-item-title">Veredicto instantâneo</div>
+            <div class="feature-item-desc">Preço competitivo, alto ou baixo demais — a IA dá o veredicto com sugestão de ajuste ideal.</div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-header">
+          <div class="fv-dot" style="background:#FF5F56"></div>
+          <div class="fv-dot" style="background:#FFBD2E"></div>
+          <div class="fv-dot" style="background:#27C93F"></div>
+          <span class="fv-title">Análise de preço competitivo</span>
+        </div>
+        <div class="fv-body">
+          <div class="comp-row-v">
+            <span class="comp-source">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Mercado Livre
+              <span class="comp-ad-badge">Anúncio</span>
+            </span>
+            <span class="comp-price-v" style="color:var(--text);">R$ 4.199</span>
+          </div>
+          <div class="comp-row-v">
+            <span class="comp-source">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Amazon Brasil
+              <span class="comp-ad-badge">Anúncio</span>
+            </span>
+            <span class="comp-price-v" style="color:var(--text);">R$ 4.450</span>
+          </div>
+          <div class="comp-row-v">
+            <span class="comp-source">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Shopee
+            </span>
+            <span class="comp-price-v" style="color:var(--text);">R$ 4.089</span>
+          </div>
+          <div class="comp-row-v">
+            <span class="comp-source" style="color:#A78BFA;font-weight:600;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Seu preço
+            </span>
+            <span class="comp-price-v" style="color:#A78BFA;">R$ 4.299</span>
+          </div>
+          <div class="verdict-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="verdict-box-text"><strong>Preço competitivo!</strong> Você está R$ 100 acima da Shopee mas R$ 151 abaixo da Amazon. Sugestão ideal: R$ 4.199 para maximizar conversão.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="como-funciona" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Como funciona
+    </div>
+    <h2 class="section-title display">Do link à venda em 3 passos</h2>
+    <p class="section-sub">Sem configuração, sem curva de aprendizado. Você cola o link, a IA faz o resto.</p>
+    <div class="how-grid">
+      <div class="how-card fade-in">
+        <div class="how-num">01</div>
+        <div class="how-icon fi-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <div class="how-title">Cole o link</div>
+        <div class="how-desc">Qualquer URL de marketplace ou loja online. Mercado Livre, Shopee, Amazon, lojas próprias — a IA entende o contexto e começa a mineração imediatamente.</div>
+      </div>
+      <div class="how-card fade-in" style="transition-delay:0.1s">
+        <div class="how-num">02</div>
+        <div class="how-icon fi-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+        </div>
+        <div class="how-title">Filtre e analise</div>
+        <div class="how-desc">Escolha a categoria, ordene por preço ou desconto e identifique os produtos com maior potencial. Compare com a concorrência em tempo real.</div>
+      </div>
+      <div class="how-card fade-in" style="transition-delay:0.2s">
+        <div class="how-num">03</div>
+        <div class="how-icon fi-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="how-title">Gere a copy e venda</div>
+        <div class="how-desc">Um clique no produto envia para o gerador. Escolha os gatilhos e o formato. Copy pronta para publicar em segundos — com CTA que converte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Depoimentos
+    </div>
+    <h2 class="section-title display">Quem usa não para</h2>
+    <div class="test-grid">
+      <div class="test-card fade-in">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Antes eu perdia horas procurando produto em marketplace. Agora cole o link, filtro pelo nicho e já tenho a lista dos melhores. Economizo uns 4 horas por dia fácil."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#7B5CF0;">LM</div>
+          <div>
+            <div class="test-name">Lucas Mendes</div>
+            <div class="test-role">Dropshipper · São Paulo, SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-in" style="transition-delay:0.1s">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"A copy que a IA gera é melhor do que a maioria dos copywriters que já contratei. O gatilho de escassez + urgência juntos disparou minha taxa de conversão em 40%."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#00C589;color:#0D0D14;">PR</div>
+          <div>
+            <div class="test-name">Patrícia Rocha</div>
+            <div class="test-role">Lojista online · Curitiba, PR</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-in" style="transition-delay:0.2s">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"A análise de preço me salvou de perder clientes sem perceber. Descobri que estava R$ 200 acima da concorrência num produto que respondia por 30% do meu faturamento."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#F5A623;color:#0D0D14;">RF</div>
+          <div>
+            <div class="test-name">Ricardo Faria</div>
+            <div class="test-role">E-commerce · Belo Horizonte, MG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="planos">
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Planos
+    </div>
+    <h2 class="section-title display">Simples. Sem surpresas.</h2>
+    <p class="section-sub">Comece grátis. Faça upgrade quando fizer sentido para o seu volume.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-in">
+        <div class="pricing-plan">Grátis</div>
+        <div class="pricing-price">R$0<span>/mês</span></div>
+        <div class="pricing-period">Para experimentar</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>10 minerações por mês</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>20 copies geradas</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>5 análises de preço</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-off"><path d="M18 6L6 18M6 6l12 12"/></svg><span style="color:var(--text3);">Exportar resultados</span></div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-off"><path d="M18 6L6 18M6 6l12 12"/></svg><span style="color:var(--text3);">Acesso à API</span></div>
+        <a class="pricing-cta pcta-ghost" href="#">Começar grátis</a>
+      </div>
+      <div class="pricing-card featured fade-in" style="transition-delay:0.1s">
+        <div class="pricing-badge">Mais popular</div>
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">R$97<span>/mês</span></div>
+        <div class="pricing-period">Para quem vende todo dia</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Minerações ilimitadas</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Copies ilimitadas</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Análises ilimitadas</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Exportar CSV / Excel</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-off"><path d="M18 6L6 18M6 6l12 12"/></svg><span style="color:var(--text3);">Acesso à API</span></div>
+        <a class="pricing-cta pcta-main" href="#">Assinar o Pro</a>
+      </div>
+      <div class="pricing-card fade-in" style="transition-delay:0.2s">
+        <div class="pricing-plan">Business</div>
+        <div class="pricing-price">R$297<span>/mês</span></div>
+        <div class="pricing-period">Para times e agências</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Tudo do Pro</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Acesso completo à API</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>5 usuários incluídos</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Suporte prioritário</div>
+        <div class="pricing-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="pf-on"><polyline points="20 6 9 17 4 12"/></svg>Onboarding dedicado</div>
+        <a class="pricing-cta pcta-ghost" href="#">Falar com a equipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+      Perguntas frequentes
+    </div>
+    <h2 class="section-title display">Tira as dúvidas</h2>
+    <div class="faq-grid">
+      <div class="faq-item fade-in">
+        <div class="faq-q">Funciona com qualquer site?</div>
+        <div class="faq-a">Funciona com os principais marketplaces brasileiros: Mercado Livre, Shopee, Amazon, Magazine Luiza, Americanas, Casas Bahia e lojas Shopify. Adicionamos integrações constantemente.</div>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.05s">
+        <div class="faq-q">A copy gerada é realmente boa?</div>
+        <div class="faq-a">Sim. A IA é treinada com as melhores práticas de copywriting para o mercado brasileiro. Você escolhe os gatilhos e o formato, e ela entrega uma versão persuasiva e natural — sem clichês.</div>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.1s">
+        <div class="faq-q">Como funciona a análise de preço?</div>
+        <div class="faq-a">Você informa o nome do produto e seu preço. A IA busca os preços dos concorrentes nos principais canais e dá um veredicto: competitivo, alto ou baixo — com sugestão de preço ideal.</div>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.15s">
+        <div class="faq-q">Posso cancelar a qualquer momento?</div>
+        <div class="faq-a">Sim, sem burocracia. Cancele pelo painel em qualquer momento e você continua com acesso até o fim do período pago. Sem multa, sem carência.</div>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.2s">
+        <div class="faq-q">Tem API para integrar no meu sistema?</div>
+        <div class="faq-a">Sim, no plano Business você tem acesso completo à API REST com documentação detalhada. Integre mineração e geração de copy diretamente no seu fluxo de trabalho.</div>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.25s">
+        <div class="faq-q">Meus dados ficam salvos?</div>
+        <div class="faq-a">Suas pesquisas e copies geradas ficam salvas no histórico por 90 dias nos planos pagos. No plano grátis, os dados ficam disponíveis durante a sessão.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div style="max-width:680px;margin:0 auto;">
+    <div class="hero-badge" style="margin-bottom:24px;justify-content:center;">
+      <div class="hero-badge-dot"></div>
+      Sem cartão de crédito para começar
+    </div>
+    <h2 class="cta-title display">Comece a minerar.<br/>Pare de perder <span class="green">dinheiro</span>.</h2>
+    <p class="cta-sub">Cada produto que seu concorrente vende antes de você é receita que você deixou na mesa. Comece agora — é grátis.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn-main" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Criar conta grátis
+      </a>
+      <a class="btn-outline" href="#">Ver demonstração ao vivo</a>
+    </div>
+    <p style="font-size:13px;color:var(--text3);margin-top:20px;">Grátis para sempre no plano básico · Upgrade quando quiser</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a class="nav-logo" href="#" style="margin-bottom:4px;">
+      <div class="nav-logo-icon" style="width:26px;height:26px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+      </div>
+      <span class="nav-logo-name" style="font-size:15px;">Produto<span>Spy</span></span>
+    </a>
+    <div class="footer-copy">© 2025 ProdutoSpy. Todos os direitos reservados.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Termos de uso</a>
+    <a href="#">Privacidade</a>
+    <a href="#">Contato</a>
+    <a href="#">Blog</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
